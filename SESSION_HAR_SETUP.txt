@@ -1,0 +1,7 @@
+PRIVATE AUTH FILE REQUIRED
+
+Place your own Pocket Option DEMO HAR export at:
+    session.har
+
+This file is intentionally excluded from distributed ZIP archives because it contains private session credentials.
+Do not upload it to GitHub, paste it into chat, or share it with anyone.

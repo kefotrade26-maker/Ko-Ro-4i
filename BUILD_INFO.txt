@@ -1,0 +1,31 @@
+CURVA3 CHECKPOINT 1 — TEST BUILD
+
+Source repository commit:
+065827f663300cf673c578d9f5f147c9f3c751b3
+
+Build purpose:
+Event-time tick aggregation, independent candle buckets, late-tick routing,
+authoritative gap repair, and real-only CSV/HST/chart output.
+
+Offline validation performed in the build environment:
+- Python syntax compile: all project Python files.
+- Runtime import smoke: core modules and dashboard/chart modules (Flask stub only
+  when Flask is absent from the build environment).
+- Unit tests: 23 tests passed.
+- Shell syntax: start.sh, stop.sh, restart.sh, status.sh passed bash -n.
+- HST: v400 header and 44-byte records verified; record OHLC values compared
+  with CSV output.
+- Gap repair: verified that an existing incorrect OHLC candle is corrected and
+  a missing timestamp is restored using authoritative history.
+- Shared paths: runner, dashboard, chart API, and coverage checker resolve the same Files directory.
+- Synthetic rows: legacy Synthetic=1 CSV rows are excluded from writer restore,
+  chart output, backfill input, and bridge coverage checks.
+
+Not tested here:
+- Live Pocket Option authentication or private WebSocket session.
+- Live platform tick equality under a real market feed.
+- MT4 terminal file consumption on the user's Windows/Termux environment.
+
+Authentication:
+The private session.har file is intentionally excluded. Place the user's own
+DEMO HAR file beside po_auth.py before starting the services.

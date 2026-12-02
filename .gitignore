@@ -1,0 +1,39 @@
+__pycache__/
+*.pyc
+.env
+*.log
+*.zip
+
+# Sensitive session files
+*.har
+session*.har
+
+# Secrets and credentials
+.env
+.env.*
+*token*
+*secret*
+*credentials*
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime files
+logs/
+run/*.pid
+
+# Live runtime telemetry - keep local
+Files/bridge_telemetry.json
+Files/platform_frame.json
+
+# External library inspection report
+Files/library_report.txt
+
+# Python test caches
+.pytest_cache/
+
+# Local historical backups
+stop.sh.before_*
